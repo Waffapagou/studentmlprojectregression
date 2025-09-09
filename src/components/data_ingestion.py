@@ -1,6 +1,12 @@
 # Import all the required libraries
+from dotenv import load_dotenv
 import os
 import sys
+pythonpath = os.getenv("PYTHONPATH")
+if pythonpath and pythonpath not in sys.path:
+    sys.path.append(pythonpath)
+#sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
+
 from src.exception import CustomException
 from src.logger import logging
 import pandas as pd
